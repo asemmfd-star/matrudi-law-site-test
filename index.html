@@ -91,9 +91,12 @@
   .val b{color:var(--navy)}
   .val p{margin:0;font-size:.92rem}
 
-  .services{background:var(--bg)}
+  .services{background:#fff}
 
-  .stats{background:#fff}
+  .stats{background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#fff}
+  .stats h2,.stats-group h3{color:#fff !important}
+  .stats .eyebrow{color:#a9b7e6}.stats .eyebrow::before{background:#a9b7e6}
+  .stats-group h3 small{color:rgba(255,255,255,.75) !important}
   .stats-group{margin-top:2.5rem}
   .stats-group h3{color:var(--navy);font-size:1.35rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
   .stats-group h3 small{font-size:.9rem;color:var(--muted);font-weight:500}
@@ -103,12 +106,12 @@
   .stat .num{display:block;font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1.3;margin-top:.2rem}
   .stat .num small{font-size:.95rem;font-weight:700;color:var(--muted)}
   .stat p{margin:0;font-size:.92rem;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:2.5rem}
-  .card{background:#fff;border-radius:18px;padding:2rem;box-shadow:0 6px 24px rgba(40,57,117,.07);transition:.25s;display:flex;flex-direction:column}
-  .card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(40,57,117,.14)}
-  .card .icon{width:60px;height:60px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-bottom:1.2rem}
-  .card .icon img{width:36px;height:36px}
-  .card h3{color:var(--navy);font-size:1.3rem;margin-bottom:.6rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin-top:2.5rem}
+  .card{background:var(--bg);border-radius:12px;padding:1.3rem;border-right:4px solid var(--gold);display:flex;flex-direction:column}
+  .card:hover{border-right-color:var(--navy)}
+  .card .icon{width:46px;height:46px;border-radius:10px;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-bottom:1.2rem}
+  .card .icon img{width:28px;height:28px}
+  .card h3{color:var(--navy);font-size:1.15rem;margin-bottom:.5rem}
   .card p{color:var(--muted);font-size:.95rem;flex:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
   .card.open p{-webkit-line-clamp:unset}
   .card ul{color:var(--muted);font-size:.93rem;padding-right:1.1rem;flex:1}
@@ -277,7 +280,7 @@
   <div class="container">
     <div class="center reveal">
       <div class="eyebrow">الإحصائيات</div>
-      <h2>أرقامنا في منصتي ناجز ومعين</h2>
+      <h2>إحصائياتنا</h2>
     </div>
     <div class="stats-group">
       <h3>ناجز <small>منصة وزارة العدل</small></h3>
