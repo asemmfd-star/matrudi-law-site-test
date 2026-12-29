@@ -92,6 +92,20 @@
   .val p{margin:0;font-size:.92rem}
 
   .services{background:var(--bg)}
+
+  .stats{background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#fff}
+  .stats h2{color:#fff}
+  .stats .eyebrow{color:#a9b7e6}.stats .eyebrow::before{background:#a9b7e6}
+  .stats .lead{color:rgba(255,255,255,.8)}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.2rem;margin-top:2.5rem}
+  .stat{background:#fff;color:var(--ink);border-radius:18px;padding:1.6rem 1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column}
+  .stat h3{color:var(--navy);font-size:1.25rem;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid #e3e6f0}
+  .stat .row{display:flex;flex-direction:column;padding:.5rem 0}
+  .stat .row + .row{border-top:1px dashed #e3e6f0;margin-top:.4rem;padding-top:.9rem}
+  .stat .src{font-size:.85rem;color:var(--muted);font-weight:700}
+  .stat .num{font-size:2.2rem;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .num small{font-size:1rem;font-weight:700;color:var(--muted)}
+  .stat .note{font-size:.9rem;color:var(--muted)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:2.5rem}
   .card{background:#fff;border-radius:18px;padding:2rem;box-shadow:0 6px 24px rgba(40,57,117,.07);transition:.25s;display:flex;flex-direction:column}
   .card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(40,57,117,.14)}
@@ -204,6 +218,7 @@
       <li><a href="#home" class="active">الرئيسية</a></li>
       <li><a href="#about">من نحن</a></li>
       <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#stats">الإحصائيات</a></li>
       <li><a href="#team">المؤسسون</a></li>
       <li><a href="#news">المدونة</a></li>
       <li><a href="#contact">تواصل معنا</a></li>
@@ -256,6 +271,38 @@
     <div class="about-img reveal">
       <img src="images/about.png" alt="تعرف على شركة المطرودي والمحمود">
       <div class="badge">رؤية 2030<small>شريك في تحقيقها</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats" id="stats">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow">الإحصائيات</div>
+      <h2>أرقامنا في منصتي ناجز ومعين</h2>
+    </div>
+    <div class="stat-grid">
+      <article class="stat reveal">
+        <h3>القضايا</h3>
+        <div class="row"><span class="src">ناجز</span><span class="num">336</span></div>
+        <div class="row"><span class="src">معين</span><span class="num">2,797 <small>دعوى</small></span><span class="note">7,062 قيداً في درجات التقاضي</span></div>
+      </article>
+      <article class="stat reveal">
+        <h3>القضايا القائمة</h3>
+        <div class="row"><span class="src">ناجز</span><span class="num">4 <small>قيد النظر</small></span></div>
+        <div class="row"><span class="src">معين</span><span class="num">426</span><span class="note">395 منظورة و31 مقيدة حديثاً</span></div>
+      </article>
+      <article class="stat reveal">
+        <h3>الأحكام</h3>
+        <div class="row"><span class="src">ناجز</span><span class="num">361</span></div>
+        <div class="row"><span class="src">معين</span><span class="num">7,824</span><span class="note">حسب لوحة المعلومات</span></div>
+      </article>
+      <article class="stat reveal">
+        <h3>الوكالات</h3>
+        <div class="row"><span class="src">ناجز · الوكلاء</span><span class="num">219</span></div>
+        <div class="row"><span class="src">ناجز · الموكِّلون</span><span class="num">90</span></div>
+      </article>
     </div>
   </div>
 </section>
