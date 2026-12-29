@@ -181,6 +181,12 @@
     .person img{width:96px;height:112px}
     .facts div + div{border-inline-start:0;padding-inline-start:0}
   }
+
+  /* partners: draggable rows, moved by JS */
+  .marquee{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .marquee.dragging{cursor:grabbing}
+  .marquee img{-webkit-user-drag:none;pointer-events:none}
+  .marquee .track.js{animation:none !important;will-change:transform}
 </style>
 </head>
 <body>
@@ -404,6 +410,49 @@
 
   document.getElementById('y').textContent = new Date().getFullYear();
 }
+
+// Partners: rows move by themselves and can be dragged with the mouse or a finger
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.marquee').forEach(m => {
+    const track = m.querySelector('.track');
+    if (!track || !track.children.length) return;
+    track.classList.add('js');
+    const dir = m.classList.contains('to-right') ? 1 : -1;
+    const DURATION = 70; // seconds for one full loop
+    let period = 0, x = 0, last = performance.now(), dragging = false, hover = false, startX = 0, startOff = 0, moved = 0;
+    const measure = () => {
+      const half = track.children.length / 2;
+      period = track.children[half].offsetLeft - track.children[0].offsetLeft;
+      if (dir > 0 && x === 0) x = -period;
+    };
+    const wrap = () => { if (period) { x %= period; if (x > 0) x -= period; } };
+    measure();
+    addEventListener('resize', measure);
+    const tick = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!dragging && !hover && period) x += dir * (period / DURATION) * dt;
+      wrap();
+      track.style.transform = 'translateX(' + x + 'px)';
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    m.addEventListener('pointerleave', () => { hover = false; });
+    m.addEventListener('pointerdown', e => {
+      dragging = true; moved = 0; startX = e.clientX; startOff = x;
+      m.classList.add('dragging'); m.setPointerCapture(e.pointerId);
+    });
+    m.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      moved = e.clientX - startX; x = startOff + moved; wrap();
+      track.style.transform = 'translateX(' + x + 'px)';
+    });
+    const end = () => { dragging = false; m.classList.remove('dragging'); };
+    m.addEventListener('pointerup', end);
+    m.addEventListener('pointercancel', end);
+  });
+})();
 </script>
 </body>
 </html>
