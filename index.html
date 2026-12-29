@@ -123,10 +123,22 @@
   .news-card h3{color:var(--navy);margin:.4rem 0 .8rem}
   .news-card p{color:var(--muted);margin-bottom:1rem}
 
-  .partners{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-top:2rem}
-  .partner{width:150px;height:150px;border:1px solid #e3e6f0;border-radius:14px;display:grid;place-items:center;background:#fff;overflow:hidden;filter:grayscale(1);transition:.2s}
+  .partners-sec{overflow:hidden}
+  .marquee{direction:ltr;overflow:hidden;margin-top:1.2rem;
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .container + .marquee{margin-top:2.5rem}
+  .track{display:flex;gap:1.2rem;width:max-content;animation:go-left 60s linear infinite}
+  .marquee.to-right .track{animation-name:go-right}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes go-left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - .6rem))}}
+  @keyframes go-right{from{transform:translateX(calc(-50% - .6rem))}to{transform:translateX(0)}}
+  .partner{flex:none;width:200px;height:96px;border:1px solid #e3e6f0;border-radius:14px;background:#fff;
+    display:grid;place-items:center;padding:.6rem 1rem;transition:border-color .2s,box-shadow .2s}
+  .partner.dark{background:var(--navy-dark);border-color:var(--navy-dark)}
   .partner img{width:100%;height:100%;object-fit:contain}
-  .partner:hover{filter:none;color:var(--navy);border-color:var(--gold)}
+  .partner:hover{border-color:var(--gold);box-shadow:0 6px 18px rgba(40,57,117,.12)}
+  @media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.track [aria-hidden]{display:none}}
 
   .contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem}
   .info-box{background:var(--navy);color:#fff;border-radius:18px;padding:2.2rem}
@@ -355,14 +367,13 @@
 </section>
 
 <!-- Partners -->
-<section>
+<section class="partners-sec">
   <div class="container center reveal">
     <div class="eyebrow">شركاؤنا</div>
     <h2>تعرّف على شركائنا الكرام</h2>
-    <div class="partners">
-      <div class="partner"><img src="images/partner1.png" alt="عالية"></div><div class="partner"><img src="images/partner2.png" alt="فور بي فور"></div><div class="partner"><img src="images/partner3.png" alt="عجلتي"></div><div class="partner"><img src="images/partner4.png" alt="كويارد"></div><div class="partner"><img src="images/partner5.png" alt="دي سي بي"></div><div class="partner"><img src="images/partner6.png" alt="سيني كرو"></div><div class="partner"><img src="images/partner7.png" alt="صفاء البيئة"></div><div class="partner"><img src="images/partner8.png" alt="العبيلان"></div><div class="partner"><img src="images/partner9.png" alt="إيكار"></div>
-    </div>
   </div>
+  <div class="marquee to-right"><div class="track" id="row1"></div></div>
+  <div class="marquee"><div class="track" id="row2"></div></div>
 </section>
 
 <!-- Contact -->
@@ -441,6 +452,17 @@
   addEventListener('scroll',()=>{let cur='home';document.querySelectorAll('section[id]').forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))});
   links.forEach(a=>a.onclick=()=>document.querySelector('.menu').classList.remove('open'));
   document.getElementById('y').textContent=new Date().getFullYear();
+  // Partners marquee: two rows, one moves right and one moves left
+  const partners=["Alya Advancement","Ironman 4x4","عجلتي","CYRD","DCP","CineCrew","صفاء البيئة","العبيلان","ekar","شركة المطور الذهبي",
+    "العامرية","شريك","وسيط كوم","Läderach","شركة الغذاء الصحي","الخط الذهبي للمقاولات","معجون التشققات","Trips n Stay","Digital Future","برق المستقبل",
+    "أسمنت الرياض","الدالي","شريك","American Tourister","ملتقى الحضارات","ماكسون للمقاولات","SCC","CWC","Lipault","Samsonite"];
+  const darkTiles=[6];
+  const tile=(n,i,hide)=>`<div class="partner${darkTiles.includes(i+1)?' dark':''}"${hide?' aria-hidden="true"':''}><img src="images/partners/p${String(i+1).padStart(2,'0')}.webp" alt="${hide?'':n}" loading="lazy"></div>`;
+  const half=Math.ceil(partners.length/2);
+  [[0,half,'row1'],[half,partners.length,'row2']].forEach(([a,b,id])=>{
+    const items=partners.slice(a,b).map((n,k)=>[n,a+k]);
+    document.getElementById(id).innerHTML=items.map(([n,i])=>tile(n,i,false)).join('')+items.map(([n,i])=>tile(n,i,true)).join('');
+  });
 </script>
 </body>
 </html>
