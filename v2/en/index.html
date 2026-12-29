@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Matrudi & Al-Mahmoud Law Firm</title>
+<link rel="alternate" hreflang="ar" href="../">
+<link rel="alternate" hreflang="zh" href="../zh/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Al-Matrudi & Al-Mahmoud Law Firm: a legal consultancy, lawyers and notaries in Riyadh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23283975'/%3E%3Cpath d='M32 12v38M22 50h20M14 20h36M14 20l-7 14h14zM50 20l-7 14h14z' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#283975; --navy-dark:#162459; --navy-deep:#0f1a45; --accent:#5a72c4; --tint:#eef1f9;
+    --ink:#1f2433; --muted:#626a7d; --line:#e3e7f1; --bg:#f6f7fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.8;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1240px,92%);margin-inline:auto}
+  svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* top info bar */
+  .info{background:var(--navy-deep);color:#cfd6ee;font-size:.85rem}
+  .info .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 0;flex-wrap:wrap}
+  .info span,.info a{display:inline-flex;align-items:center;gap:.4rem}
+  .info .r{display:flex;gap:1.2rem;flex-wrap:wrap}
+  .info svg.i{width:15px;height:15px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:.55rem 0}
+  .navs{display:flex;gap:1.6rem;font-weight:500;font-size:.98rem}
+  .navs a{position:relative;padding:.3rem 0}
+  .navs a::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--navy);transform:scaleX(0);transition:.25s}
+  .navs a:hover::after,.navs a.on::after{transform:scaleX(1)}
+  .navs a.on{color:var(--navy);font-weight:700}
+  .end-col{display:flex;align-items:center;justify-content:flex-end;gap:1.6rem}
+  .m-only{display:none}
+  .logo img{height:64px;width:auto}
+  .pill{display:inline-flex;align-items:center;gap:.6rem;background:var(--navy);color:#fff;border-radius:999px;padding:.35rem .4rem .35rem 1.2rem;font-weight:600;font-size:.95rem;border:0;cursor:pointer;font-family:inherit;transition:.2s}
+  .pill .dot{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center}
+  .pill .dot svg.i{width:16px;height:16px}
+  .pill:hover{background:var(--navy-dark)}
+  .pill.light{background:#fff;color:var(--navy)}
+  .pill.light .dot{background:var(--navy);color:#fff}
+  .pill.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:.55rem 1.3rem}
+  .burger{display:none;background:none;border:0;color:var(--navy);cursor:pointer;padding:.4rem}
+  .burger svg.i{width:26px;height:26px}
+
+  /* hero */
+  .hero{position:relative;min-height:calc(100vh - 120px);display:flex;align-items:center;color:#fff;
+    background:linear-gradient(270deg,rgba(15,26,69,.92) 0%,rgba(15,26,69,.7) 45%,rgba(15,26,69,.35) 100%),url('../../images/slide1.jpg') center/cover}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:end;padding:5rem 0}
+  .tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:600;border-radius:999px;padding:.25rem .9rem;background:var(--tint);color:var(--navy)}
+  .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .hero .tag{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .hero .tag::before{background:#fff}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.2;font-weight:700;margin:1rem 0}
+  .hero p{max-width:600px;color:rgba(255,255,255,.88);font-size:1.08rem;margin-bottom:2rem}
+  .btns{display:flex;gap:.8rem;flex-wrap:wrap}
+  .glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);border-radius:20px;padding:1rem;display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:center}
+  .glass img{width:150px;height:110px;object-fit:cover;border-radius:14px}
+  .glass b{display:block;font-size:1.05rem;margin-bottom:.2rem}
+  .glass p{font-size:.9rem;margin:0;color:rgba(255,255,255,.85)}
+
+  /* partners strip */
+  .strip{background:var(--bg);border-top:1px solid var(--line);padding:3.5rem 0}
+  .strip h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);font-weight:700;text-align:center;margin-bottom:1.2rem}
+  .marquee{direction:ltr;overflow:hidden;margin-top:.8rem;
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .track{display:flex;gap:1rem;width:max-content;animation:go-left 70s linear infinite}
+  .marquee.to-right .track{animation-name:go-right}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes go-left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - .5rem))}}
+  @keyframes go-right{from{transform:translateX(calc(-50% - .5rem))}to{transform:translateX(0)}}
+  .partner{flex:none;width:170px;height:80px;border:1px solid var(--line);border-radius:14px;background:#fff;display:grid;place-items:center;padding:.5rem .9rem}
+  .partner.dark{background:var(--navy-dark);border-color:var(--navy-dark)}
+  .partner img{width:100%;height:100%;object-fit:contain}
+
+  /* sections */
+  section{padding:5.5rem 0}
+  h2.t{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.25;color:var(--navy);font-weight:700;margin:.8rem 0 1rem}
+  .lead{color:var(--muted);font-size:1.03rem;max-width:680px}
+  .center{text-align:center}.center .lead{margin-inline:auto}
+
+  /* about */
+  .about .wrap{max-width:900px}
+  .about p.lead{max-width:none;margin-bottom:1.6rem}
+  .frame{position:relative;padding:0 1.4rem 1.4rem 0}
+  .frame::before{content:"";position:absolute;inset:1.4rem 0 0 1.4rem;border-radius:22px;background:var(--tint)}
+  .frame img{position:relative;width:100%;aspect-ratio:4/4.3;object-fit:cover;border-radius:22px;box-shadow:0 20px 50px rgba(15,26,69,.18)}
+  .frame .stamp{position:absolute;bottom:2.4rem;right:-1rem;background:var(--navy);color:#fff;border-radius:16px;padding:.9rem 1.2rem;font-weight:700;box-shadow:0 14px 30px rgba(15,26,69,.25)}
+  .frame .stamp small{display:block;font-weight:500;opacity:.8}
+  .vals{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.8rem}
+  .val{background:var(--bg);padding:1rem;border-radius:12px;border-inline-start:4px solid var(--accent)}
+  .val b{color:var(--navy)}
+  .val p{margin:0;font-size:.92rem;color:var(--muted)}
+
+  /* services */
+  .services{background:var(--bg)}
+  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin-top:2.5rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;transition:.25s}
+  .card:hover{border-color:var(--accent);box-shadow:0 14px 34px rgba(40,57,117,.1)}
+  .card .ic{width:50px;height:50px;border-radius:12px;background:var(--navy);display:grid;place-items:center;margin-bottom:1rem}
+  .card .ic img{width:28px;height:28px}
+  .card h3{color:var(--navy);font-size:1.18rem;margin-bottom:.5rem}
+  .card p{color:var(--muted);font-size:.94rem;flex:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .card.open p{-webkit-line-clamp:unset}
+  .card ul{color:var(--muted);font-size:.92rem;padding-inline-start:1.1rem;flex:1}
+  .card .more{margin-top:.9rem;color:var(--navy);font-weight:700;background:none;border:0;cursor:pointer;font-family:inherit;font-size:.93rem;text-align:start;display:inline-flex;align-items:center;gap:.3rem}
+  .card .more:hover{color:var(--accent)}
+  .card small.ok{color:var(--accent);font-weight:600;margin-top:.8rem}
+
+  /* stats */
+  .stats{background:radial-gradient(120% 120% at 100% 0%,var(--navy) 0%,var(--navy-deep) 70%);color:#fff}
+  .stats h2.t{color:#fff}
+  .stats .lead{color:rgba(255,255,255,.78)}
+  .stats .tag{background:rgba(255,255,255,.12);color:#fff}
+  .stats .tag::before{background:#fff}
+  .grp{margin-top:2.6rem}
+  .grp h3{font-size:1.25rem;margin-bottom:1rem;display:flex;align-items:baseline;gap:.6rem}
+  .grp h3 small{font-size:.88rem;font-weight:400;opacity:.7}
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:1.3rem;text-align:center;transition:.25s}
+  .stat:hover{background:rgba(255,255,255,.1)}
+  .stat .ic{width:46px;height:46px;border-radius:12px;margin:0 auto .7rem;background:rgba(255,255,255,.12);display:grid;place-items:center}
+  .stat .num{display:block;font-size:2.4rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat b{display:block;font-size:1.05rem;margin-top:.2rem}
+  .stat p{font-size:.86rem;opacity:.72;margin:0}
+
+  /* steps */
+  .steps .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:4rem;align-items:start}
+  .steps .side{position:sticky;top:110px}
+  .steps .side img{margin-top:1.8rem;border-radius:20px;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .tl{position:relative;display:grid;gap:1rem;padding-inline-start:3.2rem}
+  .tl::before{content:"";position:absolute;inset-block:1rem;inset-inline-start:1.15rem;width:2px;background:var(--line)}
+  .step{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem}
+  .step .n{position:absolute;inset-inline-start:-3.2rem;top:1.1rem;width:2.3rem;height:2.3rem;border-radius:50%;background:#fff;border:2px solid var(--navy);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+  .step small{color:var(--accent);font-weight:600}
+  .step h3{color:var(--navy);font-size:1.12rem}
+  .step p{color:var(--muted);font-size:.93rem;margin:0}
+
+  /* founders */
+  .founders{background:var(--bg)}
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.4rem;max-width:760px;margin:2.5rem auto 0}
+  .member{text-align:center;background:#fff;border-radius:18px;padding:2.4rem 1.5rem;box-shadow:0 6px 24px rgba(40,57,117,.08);border-top:5px solid var(--accent)}
+  .member img{width:120px;height:120px;border-radius:50%;margin:0 auto 1.2rem;display:block;object-fit:cover;object-position:top;border:4px solid var(--accent);background:var(--navy)}
+  .member small{color:var(--accent);font-weight:700}
+  .member h3{color:var(--navy);font-size:1.2rem}
+
+  /* cta */
+  .cta{background:linear-gradient(rgba(15,26,69,.88),rgba(15,26,69,.92)),url('../../images/family.jpg') center/cover;color:#fff;text-align:center}
+  .cta h2.t{color:#fff;max-width:760px;margin-inline:auto}
+  .cta p{color:rgba(255,255,255,.82);max-width:560px;margin:0 auto 1.8rem}
+  .cta .tag{background:rgba(255,255,255,.12);color:#fff}.cta .tag::before{background:#fff}
+
+  /* contact */
+  .contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+  .citem{display:flex;gap:.9rem;align-items:center;margin-top:1.1rem}
+  .citem .ic{width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--navy);display:grid;place-items:center}
+  .citem b{display:block;color:var(--navy)}
+  .citem span{color:var(--muted)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.6rem}
+  form .full{grid-column:1/-1}
+  input,select,textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  textarea{min-height:130px;resize:vertical}
+  form .pill{justify-self:start}
+  .msg{grid-column:1/-1;color:#1a7f37;font-weight:600;display:none}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);background:#fff;padding:3.5rem 0 0}
+  .foot{display:grid;grid-template-columns:1.4fr 1.2fr .8fr .8fr;gap:2rem}
+  .foot img{height:70px;width:auto;margin-bottom:1rem}
+  .foot p{color:var(--muted);font-size:.94rem}
+  footer h4{color:var(--navy);font-size:1.05rem;margin-bottom:1rem}
+  footer ul{list-style:none;display:grid;gap:.55rem;color:var(--muted);font-size:.94rem}
+  footer ul a:hover{color:var(--navy)}
+  footer .citem{margin-top:.7rem}
+  footer .citem .ic{width:38px;height:38px}
+  .bottom{margin-top:2.6rem;border-top:1px solid var(--line);padding:1.1rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+  .top-btn{border:1px solid var(--line);border-radius:10px;padding:.45rem 1rem;color:var(--navy);font-weight:600}
+
+  .wa{position:fixed;bottom:22px;left:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:60}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.7s}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.track [aria-hidden]{display:none}html{scroll-behavior:auto}}
+
+  @media (max-width:980px){
+    header .wrap{grid-template-columns:auto 1fr auto}
+    .navs{display:none}
+    .navs.m-open{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4%}
+    .navs.m-open a{padding:.7rem 0}
+    .navs.m-open .m-only{display:block}
+    .burger{display:block}
+    .logo{justify-self:center}
+    .hero .wrap,.about .wrap,.steps .wrap,.contact .wrap{grid-template-columns:1fr}
+    .steps .side{position:static}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .info .r{display:none}
+    .head-pill span.txt{display:none}
+    .head-pill{padding:.35rem}
+    .glass{grid-template-columns:1fr}.glass img{width:100%;height:150px}
+    .vals,form{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr}
+    .frame .stamp{right:0}
+    .hero{background:linear-gradient(rgba(15,26,69,.82),rgba(15,26,69,.9)),url('../../images/slide1.jpg') center/cover}
+  }
+
+  /* partners: draggable rows, moved by JS */
+  .marquee{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .marquee.dragging{cursor:grabbing}
+  .marquee img{-webkit-user-drag:none;pointer-events:none}
+  .marquee .track.js{animation:none !important;will-change:transform}
+
+  /* language switcher */
+  .info .end{display:flex;align-items:center;gap:1.2rem}
+  .langs{display:flex;gap:2px;background:rgba(255,255,255,.1);border-radius:999px;padding:2px}
+  .langs a{padding:.1rem .7rem;border-radius:999px;font-weight:600;font-size:.82rem;line-height:1.7;color:#cfd6ee}
+  .langs a:hover{color:#fff}
+  .langs a.cur{background:#fff;color:var(--navy-deep)}
+  /* left-to-right pages */
+  [dir=ltr] .pill .dot svg.i{transform:rotate(180deg)}
+  @media (min-width:601px){[dir=ltr] .hero{background:linear-gradient(90deg,rgba(15,26,69,.92) 0%,rgba(15,26,69,.7) 45%,rgba(15,26,69,.35) 100%),url('../../images/slide1.jpg') center/cover}}
+</style>
+</head>
+<body>
+
+<div class="info">
+  <div class="wrap">
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Riyadh, Saudi Arabia</span>
+    <div class="end">
+    <div class="r">
+      <a href="mailto:info@talaw.sa"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@talaw.sa</a>
+      <a href="tel:00966500818098" dir="ltr"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>00966500818098</a>
+    </div>
+    <nav class="langs" aria-label="Language"><a href="../" lang="ar" hreflang="ar">ع</a><a href="./" lang="en" hreflang="en" class="cur" aria-current="true">EN</a><a href="../zh/" lang="zh" hreflang="zh">中文</a></nav>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <button class="burger" id="burger" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="navs" id="navA">
+      <a href="#home" class="on">Home</a>
+      <a href="#about">About us</a>
+      <a href="#services">Services</a>
+      <a href="#stats">Statistics</a>
+      <a href="#team" class="m-only">Founders</a>
+      <a href="#partners" class="m-only">Our partners</a>
+      <a href="#contact" class="m-only">Contact us</a>
+    </nav>
+    <a href="#home" class="logo"><img src="../../images/logo.png" alt="Al-Matrudi & Al-Mahmoud Law Firm: Lawyers & Notaries"></a>
+    <div class="end-col">
+      <nav class="navs" id="navB">
+        <a href="#team">Founders</a>
+        <a href="#partners">Our partners</a>
+        <a href="#contact">Contact us</a>
+      </nav>
+      <a href="#contact" class="pill head-pill"><span class="txt">Request a consultation</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home" style="padding:0">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Al-Matrudi & Al-Mahmoud Law Firm</span>
+      <h1>Complete legal solutions for every legal matter</h1>
+      <p>We work to advance the legal profession and achieve justice locally and internationally, and to spread legal awareness so that society and individuals can protect their rights to the highest standards.</p>
+      <div class="btns">
+        <a href="#contact" class="pill light"><span>Contact us now</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></a>
+        <a href="#about" class="pill ghost">Learn more</a>
+      </div>
+    </div>
+    <a href="#team" class="glass rv">
+      <img src="../../images/slide3.jpg" alt="">
+      <div>
+        <b>An outstanding team</b>
+        <p>Leading lawyers and advisers across all branches of local and international law.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">About us</span>
+      <h2 class="t">Al-Matrudi & Al-Mahmoud at a glance</h2>
+      <p class="lead">Al-Matrudi & Al-Mahmoud Law Firm is a consultancy specialised in legal matters. We bring the capabilities and experience to serve every client with precision and care, helping them overcome obstacles with ease and confidence. We keep pace with developments in local and international law, and we aim to be a key partner in achieving Saudi Vision 2030.</p>
+      <div class="vals">
+        <div class="val"><b>Our vision</b><p>To advance the legal profession and achieve justice locally and internationally.</p></div>
+        <div class="val"><b>Our mission</b><p>To pursue what is right and spread legal awareness in society.</p></div>
+      </div>
+      <a href="#contact" class="pill"><span>Contact us</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="tag">Services</span>
+      <h2 class="t">Our legal services</h2>
+      <p class="lead">A complete range of legal services for individuals, companies and government bodies, in Saudi Arabia and abroad.</p>
+    </div>
+    <div class="svc">
+      <article class="card rv">
+        <div class="ic"><img src="../../images/icon-litigation.png" alt=""></div>
+        <h3>Litigation & advocacy</h3>
+        <p>Our team represents you before the courts and the competent judicial and legal bodies, in Saudi Arabia or abroad, whether you are bringing a case or defending one. We prepare the pleadings and legal memoranda that make reaching the judgment you seek straightforward. We also file objections and appeals against judgments after an in-depth study of the case.</p>
+        <button class="more">Read more →</button>
+      </article>
+      <article class="card rv">
+        <div class="ic"><img src="../../images/icon-consult.png" alt=""></div>
+        <h3>Legal consultations</h3>
+        <p>Most clients look for a specialised firm to be their first legal reference when facing obstacles in their professional, business or personal lives. That is why we have an outstanding legal team ready to answer your questions. We also offer ongoing legal advice through annual contracts with business people, companies, universities and government institutions.</p>
+        <button class="more">Read more →</button>
+      </article>
+      <article class="card rv">
+        <div class="ic"><img src="../../images/icon-docs.png" alt=""></div>
+        <h3>Notarization</h3>
+        <ul>
+          <li>Sale and transfer of real estate</li><li>Mortgages: creation, amendment and release</li><li>Division of movable property</li><li>Powers of attorney and their revocation</li><li>Lease contracts</li>
+          <li>Company contracts and amendments</li><li>Personal and financial guarantee declarations</li><li>Acknowledgement, receipt and waiver of debts</li>
+          <li>Trademarks, patents and copyright</li>
+        </ul>
+        <small class="ok">Licensed by the Ministry of Justice</small>
+      </article>
+      <article class="card rv">
+        <div class="ic"><img src="../../images/icon-docs.png" alt=""></div>
+        <h3>Contract drafting</h3>
+        <p>Legally, a contract is the agreement of two or more parties to create a legal effect, whether creating, transferring, amending or ending an obligation. Precise drafting protects the rights of every party, so that no one can evade or fall short of their responsibilities. Our team is ready to draft your contracts professionally and protect your rights.</p>
+        <button class="more">Read more →</button>
+      </article>
+      <article class="card rv">
+        <div class="ic"><img src="../../images/icon-company.png" alt=""></div>
+        <h3>Company formation</h3>
+        <p>We form companies and branches in every legal structure, convert them and amend their articles of association. We also register foreign companies, obtain investment licences and provide other formation services.</p>
+        <button class="more">Read more →</button>
+      </article>
+      <article class="card rv">
+        <div class="ic"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M26 6H40a2 2 0 0 1 2 2v14L22 42 6 26 26 6z'/%3E%3Ccircle cx='34' cy='14' r='3'/%3E%3Cpath d='M15 25h8M19 25v9M25 34v-9l3.5 5 3.5-5v9'/%3E%3C/svg%3E" alt=""></div>
+        <h3>Trademark registration</h3>
+        <p>We register and protect your trademark, from searching the mark and confirming it can be registered, to filing the application and following it up until the registration certificate is issued. We also handle renewals and transfers of ownership, and act against any infringement or imitation of your rights.</p>
+        <button class="more">Read more →</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 class="t">Statistics</h2>
+    </div>
+    <div class="grp rv">
+      <h3>Najiz <small>Ministry of Justice platform</small></h3>
+      <div class="sgrid" id="najiz"></div>
+    </div>
+    <div class="grp rv">
+      <h3>Mueen</h3>
+      <div class="sgrid" id="mueen"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Founders -->
+<section class="founders" id="team">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="tag">Founders</span>
+      <h2 class="t">Our team</h2>
+      <p class="lead">Our team brings together leading lawyers and advisers across all branches of local and international law.</p>
+    </div>
+    <div class="team">
+      <div class="member rv"><img src="../../images/founder-turki.jpeg" alt="Lawyer Turki bin Abdulaziz Al-Mahmoud"><div><small>Lawyer</small><h3>Turki bin Abdulaziz Al-Mahmoud</h3></div></div>
+      <div class="member rv"><img src="../../images/founder-abdulaziz.jpeg" alt="Lawyer Abdulaziz bin Abdullah Al-Matrudi"><div><small>Lawyer</small><h3>Abdulaziz bin Abdullah Al-Matrudi</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="strip" id="partners">
+  <h2>Our partners</h2>
+  <div class="marquee to-right"><div class="track" id="row1"></div></div>
+  <div class="marquee"><div class="track" id="row2"></div></div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap rv">
+    <span class="tag">Request a consultation now</span>
+    <h2 class="t">Do you have a case or a legal question?</h2>
+    <p>Our team is ready to study your situation and find the right solution for you.</p>
+    <a href="#contact" class="pill light"><span>Request a consultation now</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></a>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Contact us</span>
+      <h2 class="t">We are glad to hear from you</h2>
+      <div class="citem"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Phone</b><a href="tel:00966500818098" dir="ltr"><span>00966500818098</span></a></div></div>
+      <div class="citem"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><a href="mailto:info@talaw.sa"><span>info@talaw.sa</span></a></div></div>
+      <div class="citem"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Address</b><span>Riyadh, Saudi Arabia</span></div></div>
+    </div>
+    <form class="rv" id="cform">
+      <input id="f-name" required placeholder="Full name">
+      <input id="f-phone" required type="tel" placeholder="Mobile number">
+      <input id="f-email" type="email" placeholder="Email" class="full">
+      <select id="f-service" class="full">
+        <option>Type of service</option><option>Litigation & advocacy</option><option>Legal consultations</option>
+        <option>Notarization</option><option>Contract drafting</option><option>Company formation</option><option>Trademark registration</option>
+      </select>
+      <textarea id="f-msg" required class="full" placeholder="Write your message or the details of your consultation"></textarea>
+      <button class="pill" type="submit"><span>Send</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></button>
+      <p class="msg">Thank you, we have received your message and will contact you soon.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="../../images/logo.png" alt="Al-Matrudi & Al-Mahmoud Law Firm">
+      <p>A consultancy specialised in legal matters, keeping pace with local and international law and aiming to be a key partner in achieving Saudi Vision 2030.</p>
+    </div>
+    <div>
+      <h4>Contact us</h4>
+      <div class="citem"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Riyadh, Saudi Arabia</span></div>
+      <div class="citem"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><a href="tel:00966500818098" dir="ltr"><span>00966500818098</span></a></div>
+      <div class="citem"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:info@talaw.sa"><span>info@talaw.sa</span></a></div>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <ul><li><a href="#about">About us</a></li><li><a href="#stats">Statistics</a></li><li><a href="#team">Founders</a></li><li><a href="#contact">Request a consultation</a></li></ul>
+    </div>
+    <div>
+      <h4>Practice areas</h4>
+      <ul><li>Litigation & advocacy</li><li>Legal consultations</li><li>Notarization</li><li>Contract drafting</li><li>Company formation</li><li>Trademark registration</li></ul>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <span>© <span id="y"></span> Al-Matrudi & Al-Mahmoud Law Firm. All rights reserved.</span>
+    <a href="#home" class="top-btn">Back to top ↑</a>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966500818098" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+{
+  const ico = {
+    scale:'<path d="M12 3v18M7 21h10M4 7h16M4 7l-3 6h6zM20 7l-3 6h6z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    gavel:'<path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',
+    users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>',
+    phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4l2.7.7a2 2 0 0 1 1.7 2z"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+    refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',
+    shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
+  };
+  const svg = k => `<svg class="i" viewBox="0 0 24 24">${ico[k]}</svg>`;
+
+  // stats
+  const najiz = [
+    [335,'Cases','','scale'],
+    [4,'Open cases','','clock'],
+    [360,'Judgments','','gavel'],
+    [85,'Clients','','users'],
+    [645,'Enforcement requests','','file']
+  ];
+  const mueen = [
+    [2795,'Cases','','scale'],
+    [425,'Open cases','','clock'],
+    [7820,'Judgments','','gavel']
+  ];
+  const stat = ([n,t,s,k]) => `<div class="stat"><div class="ic">${svg(k)}</div><span class="num" dir="ltr" data-to="${n}" data-plus="${n>=5?'+':''}">${n>=5?'+':''}${n.toLocaleString('en-US')}</span><b>${t}</b>${s?`<p>${s}</p>`:''}</div>`;
+  document.getElementById('najiz').innerHTML = najiz.map(stat).join('');
+  document.getElementById('mueen').innerHTML = mueen.map(stat).join('');
+  // count up from 0 when the numbers come into view
+  const nums = document.querySelectorAll('.stat .num');
+  const run = el => {
+    const to = +el.dataset.to, plus = el.dataset.plus, t0 = performance.now(), d = 1800;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = plus + Math.round(to * e).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    nums.forEach(el => el.textContent = el.dataset.plus + '0');
+    const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } }), {threshold:.6});
+    nums.forEach(el => cio.observe(el));
+  }
+
+  // client journey
+
+  // partners: two rows, one moves right and one moves left
+  const partners = ["Alya Advancement","Ironman 4x4","عجلتي","CYRD","DCP","CineCrew","صفاء البيئة","العبيلان","ekar","شركة المطور الذهبي",
+    "العامرية","شريك","وسيط كوم","Läderach","شركة الغذاء الصحي","الخط الذهبي للمقاولات","معجون التشققات","Trips n Stay","Digital Future","برق المستقبل",
+    "أسمنت الرياض","الدالي","شريك","American Tourister","ملتقى الحضارات","ماكسون للمقاولات","SCC","CWC","Lipault","Samsonite"];
+  const dark = [];
+  const tile = (n,i,hide) => `<div class="partner${dark.includes(i+1)?' dark':''}"${hide?' aria-hidden="true"':''}><img src="../../images/partners/p${String(i+1).padStart(2,'0')}.webp" alt="${hide?'':n}" loading="lazy"></div>`;
+  const half = Math.ceil(partners.length/2);
+  [[0,half,'row1'],[half,partners.length,'row2']].forEach(([a,b,id]) => {
+    const items = partners.slice(a,b).map((n,k) => [n,a+k]);
+    document.getElementById(id).innerHTML = items.map(([n,i]) => tile(n,i,false)).join('') + items.map(([n,i]) => tile(n,i,true)).join('');
+  });
+
+  // read more
+  document.querySelectorAll('.card .more').forEach(b => b.addEventListener('click', () => {
+    const c = b.closest('.card'); c.classList.toggle('open');
+    b.textContent = c.classList.contains('open') ? 'Show less ↑' : 'Read more →';
+  }));
+
+  // mobile menu
+  const navA = document.getElementById('navA');
+  document.getElementById('burger').addEventListener('click', () => navA.classList.toggle('m-open'));
+  navA.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navA.classList.remove('m-open')));
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // active link
+  const links = document.querySelectorAll('.navs a[href^="#"]');
+  addEventListener('scroll', () => {
+    let cur = 'home';
+    document.querySelectorAll('section[id]').forEach(s => { if (scrollY >= s.offsetTop - 140) cur = s.id; });
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  }, {passive:true});
+
+  // form
+  document.getElementById('cform').addEventListener('submit', e => {
+    e.preventDefault(); e.target.querySelector('.msg').style.display = 'block'; e.target.reset();
+  });
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+}
+
+// Partners: rows move by themselves and can be dragged with the mouse or a finger
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.marquee').forEach(m => {
+    const track = m.querySelector('.track');
+    if (!track || !track.children.length) return;
+    track.classList.add('js');
+    const dir = m.classList.contains('to-right') ? 1 : -1;
+    const DURATION = 70; // seconds for one full loop
+    let period = 0, x = 0, last = performance.now(), dragging = false, hover = false, startX = 0, startOff = 0, moved = 0;
+    const measure = () => {
+      const half = track.children.length / 2;
+      period = track.children[half].offsetLeft - track.children[0].offsetLeft;
+      if (dir > 0 && x === 0) x = -period;
+    };
+    const wrap = () => { if (period) { x %= period; if (x > 0) x -= period; } };
+    measure();
+    addEventListener('resize', measure);
+    const tick = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!dragging && !hover && period) x += dir * (period / DURATION) * dt;
+      wrap();
+      track.style.transform = 'translateX(' + x + 'px)';
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    m.addEventListener('pointerleave', () => { hover = false; });
+    m.addEventListener('pointerdown', e => {
+      dragging = true; moved = 0; startX = e.clientX; startOff = x;
+      m.classList.add('dragging'); m.setPointerCapture(e.pointerId);
+    });
+    m.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      moved = e.clientX - startX; x = startOff + moved; wrap();
+      track.style.transform = 'translateX(' + x + 'px)';
+    });
+    const end = () => { dragging = false; m.classList.remove('dragging'); };
+    m.addEventListener('pointerup', end);
+    m.addEventListener('pointercancel', end);
+  });
+})();
+</script>
+</body>
+</html>
