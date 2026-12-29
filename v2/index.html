@@ -147,11 +147,10 @@
   /* founders */
   .founders{background:var(--bg)}
   .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.4rem;max-width:760px;margin:2.5rem auto 0}
-  .member{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:center}
-  .member img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;background:var(--tint)}
-  .member div{padding:1.1rem}
-  .member small{color:var(--accent);font-weight:600}
-  .member h3{color:var(--navy);font-size:1.12rem}
+  .member{text-align:center;background:#fff;border-radius:18px;padding:2.4rem 1.5rem;box-shadow:0 6px 24px rgba(40,57,117,.08);border-top:5px solid var(--accent)}
+  .member img{width:120px;height:120px;border-radius:50%;margin:0 auto 1.2rem;display:block;object-fit:cover;object-position:top;border:4px solid var(--accent);background:var(--navy)}
+  .member small{color:var(--accent);font-weight:700}
+  .member h3{color:var(--navy);font-size:1.2rem}
 
   /* cta */
   .cta{background:linear-gradient(rgba(15,26,69,.88),rgba(15,26,69,.92)),url('../images/family.jpg') center/cover;color:#fff;text-align:center}
@@ -341,8 +340,7 @@
 <section class="stats" id="stats">
   <div class="wrap">
     <div class="center rv">
-      <span class="tag">الإحصائيات</span>
-      <h2 class="t">إحصائياتنا</h2>
+      <h2 class="t">الإحصائيات</h2>
     </div>
     <div class="grp rv">
       <h3>ناجز <small>منصة وزارة العدل</small></h3>
@@ -462,20 +460,36 @@
 
   // stats
   const najiz = [
-    ['336','القضايا','','scale'],
-    ['4','القضايا القائمة','قيد النظر','clock'],
-    ['361','الأحكام','','gavel'],
-    ['90','الموكِّلون','','users'],
-    ['649','طلبات التنفيذ','طلب تنفيذ','file']
+    [335,'القضايا','','scale'],
+    [4,'القضايا القائمة','قيد النظر','clock'],
+    [360,'الأحكام','','gavel'],
+    [85,'الموكِّلون','','users'],
+    [645,'طلبات التنفيذ','طلب تنفيذ','file']
   ];
   const mueen = [
-    ['2,797','القضايا','7,062 قيداً في درجات التقاضي','scale'],
-    ['426','القضايا القائمة','395 منظورة و31 مقيدة حديثاً','clock'],
-    ['7,824','الأحكام','حسب لوحة المعلومات','gavel']
+    [2795,'القضايا','أكثر من 7,060 قيداً في درجات التقاضي','scale'],
+    [425,'القضايا القائمة','أكثر من 390 منظورة و30 مقيدة حديثاً','clock'],
+    [7820,'الأحكام','حسب لوحة المعلومات','gavel']
   ];
-  const stat = ([n,t,s,k]) => `<div class="stat"><div class="ic">${svg(k)}</div><span class="num">${n}</span><b>${t}</b>${s?`<p>${s}</p>`:''}</div>`;
+  const stat = ([n,t,s,k]) => `<div class="stat"><div class="ic">${svg(k)}</div><span class="num" dir="ltr" data-to="${n}" data-plus="${n>=5?'+':''}">${n>=5?'+':''}${n.toLocaleString('en-US')}</span><b>${t}</b>${s?`<p>${s}</p>`:''}</div>`;
   document.getElementById('najiz').innerHTML = najiz.map(stat).join('');
   document.getElementById('mueen').innerHTML = mueen.map(stat).join('');
+  // count up from 0 when the numbers come into view
+  const nums = document.querySelectorAll('.stat .num');
+  const run = el => {
+    const to = +el.dataset.to, plus = el.dataset.plus, t0 = performance.now(), d = 1800;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = plus + Math.round(to * e).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    nums.forEach(el => el.textContent = el.dataset.plus + '0');
+    const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } }), {threshold:.6});
+    nums.forEach(el => cio.observe(el));
+  }
 
   // client journey
 
