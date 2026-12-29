@@ -499,7 +499,7 @@
   const partners=["Alya Advancement","Ironman 4x4","عجلتي","CYRD","DCP","CineCrew","صفاء البيئة","العبيلان","ekar","شركة المطور الذهبي",
     "العامرية","شريك","وسيط كوم","Läderach","شركة الغذاء الصحي","الخط الذهبي للمقاولات","معجون التشققات","Trips n Stay","Digital Future","برق المستقبل",
     "أسمنت الرياض","الدالي","شريك","American Tourister","ملتقى الحضارات","ماكسون للمقاولات","SCC","CWC","Lipault","Samsonite"];
-  const darkTiles=[6];
+  const darkTiles=[];
   const tile=(n,i,hide)=>`<div class="partner${darkTiles.includes(i+1)?' dark':''}"${hide?' aria-hidden="true"':''}><img src="images/partners/p${String(i+1).padStart(2,'0')}.webp" alt="${hide?'':n}" loading="lazy"></div>`;
   const half=Math.ceil(partners.length/2);
   [[0,half,'row1'],[half,partners.length,'row2']].forEach(([a,b,id])=>{
