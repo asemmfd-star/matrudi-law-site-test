@@ -67,8 +67,8 @@
   .glass p{font-size:.9rem;margin:0;color:rgba(255,255,255,.85)}
 
   /* partners strip */
-  .strip{background:var(--bg);border-bottom:1px solid var(--line);padding:1.6rem 0}
-  .strip h2{font-size:1rem;color:var(--muted);font-weight:600;text-align:center;margin-bottom:.4rem}
+  .strip{background:var(--bg);border-top:1px solid var(--line);padding:3.5rem 0}
+  .strip h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);font-weight:700;text-align:center;margin-bottom:1.2rem}
   .marquee{direction:ltr;overflow:hidden;margin-top:.8rem;
     mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -88,7 +88,7 @@
   .center{text-align:center}.center .lead{margin-inline:auto}
 
   /* about */
-  .about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+  .about .wrap{max-width:900px}
   .about p.lead{max-width:none;margin-bottom:1.6rem}
   .frame{position:relative;padding:0 1.4rem 1.4rem 0}
   .frame::before{content:"";position:absolute;inset:1.4rem 0 0 1.4rem;border-radius:22px;background:var(--tint)}
@@ -237,15 +237,15 @@
       <a href="#about">من نحن</a>
       <a href="#services">خدماتنا</a>
       <a href="#stats">الإحصائيات</a>
-      <a href="#steps" class="m-only">رحلة العميل</a>
       <a href="#team" class="m-only">المؤسسون</a>
+      <a href="#partners" class="m-only">شركاؤنا</a>
       <a href="#contact" class="m-only">تواصل معنا</a>
     </nav>
     <a href="#home" class="logo"><img src="../images/logo.png" alt="المطرودي والمحمود للمحاماة - محامون وموثقون"></a>
     <div class="end-col">
       <nav class="navs" id="navB">
-        <a href="#steps">رحلة العميل</a>
         <a href="#team">المؤسسون</a>
+        <a href="#partners">شركاؤنا</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
       <a href="#contact" class="pill head-pill"><span class="txt">اطلب استشارتك</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></a>
@@ -275,13 +275,6 @@
   </div>
 </section>
 
-<!-- Partners strip -->
-<div class="strip">
-  <h2>شركاؤنا</h2>
-  <div class="marquee to-right"><div class="track" id="row1"></div></div>
-  <div class="marquee"><div class="track" id="row2"></div></div>
-</div>
-
 <!-- About -->
 <section class="about" id="about">
   <div class="wrap">
@@ -294,10 +287,6 @@
         <div class="val"><b>رسالتنا</b><p>السعي وراء الحق ونشر الثقافة القانونية في المجتمع.</p></div>
       </div>
       <a href="#contact" class="pill"><span>تواصل معنا</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></a>
-    </div>
-    <div class="frame rv">
-      <img src="../images/slide4.jpg" alt="مكتب الشركة">
-      <div class="stamp">رؤية 2030<small>شريك في تحقيقها</small></div>
     </div>
   </div>
 </section>
@@ -366,20 +355,6 @@
   </div>
 </section>
 
-<!-- Steps -->
-<section class="steps" id="steps">
-  <div class="wrap">
-    <div class="side rv">
-      <span class="tag">رحلة العميل</span>
-      <h2 class="t">خطوات واضحة من أول تواصل حتى إغلاق القضية</h2>
-      <p class="lead">نتعامل مع كل قضية بخطة عمل مدروسة، ونبقيك على اطلاع في كل مرحلة.</p>
-      <div class="btns" style="margin-top:1.4rem"><a href="#contact" class="pill"><span>تواصل معنا</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></a></div>
-      <img src="../images/slide2.jpg" alt="">
-    </div>
-    <div class="tl" id="tl"></div>
-  </div>
-</section>
-
 <!-- Founders -->
 <section class="founders" id="team">
   <div class="wrap">
@@ -393,6 +368,13 @@
       <div class="member rv"><img src="../images/founder-abdulaziz.jpeg" alt="المحامي عبدالعزيز بن عبدالله المطرودي"><div><small>المحامي</small><h3>عبدالعزيز بن عبدالله المطرودي</h3></div></div>
     </div>
   </div>
+</section>
+
+<!-- Partners -->
+<section class="strip" id="partners">
+  <h2>شركاؤنا</h2>
+  <div class="marquee to-right"><div class="track" id="row1"></div></div>
+  <div class="marquee"><div class="track" id="row2"></div></div>
 </section>
 
 <!-- CTA -->
@@ -496,16 +478,6 @@
   document.getElementById('mueen').innerHTML = mueen.map(stat).join('');
 
   // client journey
-  const steps = [
-    ['phone','التواصل الأولي','استقبال طلبك والاستماع لتفاصيله وتحديد نوع الخدمة المطلوبة.'],
-    ['search','دراسة القضية','مراجعة المستندات والمعلومات وتقييم الموقف القانوني بشكل شامل.'],
-    ['pen','الاتفاق وتوقيع العقد','توضيح خطة العمل ونطاقه والاتفاق عليه بشكل رسمي.'],
-    ['play','مباشرة الإجراءات','إعداد اللوائح والمذكرات وتمثيلك أمام الجهات المختصة.'],
-    ['refresh','المتابعة المستمرة','إطلاعك على سير القضية وكل مستجد فيها أولاً بأول.'],
-    ['shield','التنفيذ والإغلاق','متابعة تنفيذ الحكم وتسليمك النتائج بكل وضوح.']
-  ];
-  document.getElementById('tl').innerHTML = steps.map(([k,t,d],i) =>
-    `<div class="step rv"><span class="n">${String(i+1).padStart(2,'0')}</span><small>الخطوة ${String(i+1).padStart(2,'0')}</small><h3>${t}</h3><p>${d}</p></div>`).join('');
 
   // partners: two rows, one moves right and one moves left
   const partners = ["Alya Advancement","Ironman 4x4","عجلتي","CYRD","DCP","CineCrew","صفاء البيئة","العبيلان","ekar","شركة المطور الذهبي",
